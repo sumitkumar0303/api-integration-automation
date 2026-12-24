@@ -1,0 +1,123 @@
+{
+  "mode": "offline_simulation",
+  "provider": "scripted_fixtures_not_live_ai",
+  "requests": [
+    {
+      "request_id": "REQ-1001",
+      "state": "routed",
+      "reason": null,
+      "category": "it_support",
+      "reviewer": null,
+      "ai_attempts": 1,
+      "simulated_retry_delays_seconds": [],
+      "prompt_version": "classifier-v1",
+      "policy_version": "routing-v1"
+    },
+    {
+      "request_id": "REQ-1002",
+      "state": "routed",
+      "reason": null,
+      "category": "general_operations",
+      "reviewer": null,
+      "ai_attempts": 1,
+      "simulated_retry_delays_seconds": [],
+      "prompt_version": "classifier-v1",
+      "policy_version": "routing-v1"
+    },
+    {
+      "request_id": "REQ-1003",
+      "state": "routed",
+      "reason": null,
+      "category": "finance",
+      "reviewer": "reviewer-demo",
+      "ai_attempts": 1,
+      "simulated_retry_delays_seconds": [],
+      "prompt_version": "classifier-v1",
+      "policy_version": "routing-v1"
+    },
+    {
+      "request_id": "REQ-1004",
+      "state": "review_required",
+      "reason": "ambiguous_or_missing_policy_match",
+      "category": "it_support",
+      "reviewer": null,
+      "ai_attempts": 1,
+      "simulated_retry_delays_seconds": [],
+      "prompt_version": "classifier-v1",
+      "policy_version": "routing-v1"
+    },
+    {
+      "request_id": "REQ-1005",
+      "state": "review_required",
+      "reason": "invalid_response_json",
+      "category": null,
+      "reviewer": null,
+      "ai_attempts": 1,
+      "simulated_retry_delays_seconds": [],
+      "prompt_version": "classifier-v1",
+      "policy_version": "routing-v1"
+    },
+    {
+      "request_id": "REQ-1006",
+      "state": "review_required",
+      "reason": "restricted_input",
+      "category": null,
+      "reviewer": null,
+      "ai_attempts": 0,
+      "simulated_retry_delays_seconds": [],
+      "prompt_version": "classifier-v1",
+      "policy_version": "routing-v1"
+    },
+    {
+      "request_id": "REQ-1007",
+      "state": "review_required",
+      "reason": "ai_failure_503",
+      "category": null,
+      "reviewer": null,
+      "ai_attempts": 3,
+      "simulated_retry_delays_seconds": [
+        1,
+        2
+      ],
+      "prompt_version": "classifier-v1",
+      "policy_version": "routing-v1"
+    },
+    {
+      "request_id": "REQ-1008",
+      "state": "review_required",
+      "reason": "suspicious_input",
+      "category": null,
+      "reviewer": null,
+      "ai_attempts": 0,
+      "simulated_retry_delays_seconds": [],
+      "prompt_version": "classifier-v1",
+      "policy_version": "routing-v1"
+    }
+  ],
+  "tasks": [
+    {
+      "request_id": "REQ-1001",
+      "category": "it_support",
+      "destination": "IT_SUPPORT_QUEUE",
+      "reference": "REF-1001",
+      "routing_mode": "automatic",
+      "idempotency_key": "request:REQ-1001:task"
+    },
+    {
+      "request_id": "REQ-1002",
+      "category": "general_operations",
+      "destination": "GENERAL_OPERATIONS_QUEUE",
+      "reference": "REF-1002",
+      "routing_mode": "automatic",
+      "idempotency_key": "request:REQ-1002:task"
+    },
+    {
+      "request_id": "REQ-1003",
+      "category": "finance",
+      "destination": "FINANCE_QUEUE",
+      "reference": "REF-1003",
+      "routing_mode": "human_approved",
+      "idempotency_key": "request:REQ-1003:task"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "VPN connection fails. Reference REF-1001. Contact [EMAIL].": {
+    "category":"it_support","evidence":"VPN connection fails","reference":"REF-1001","needs_review":false
+  },
+  "Please order office supplies. Reference REF-1002.": {
+    "category":"general_operations","evidence":"office supplies","reference":"REF-1002","needs_review":false
+  },
+  "Please check invoice REF-1003.": {
+    "category":"finance","evidence":"invoice","reference":"REF-1003","needs_review":true
+  },
+  "I need a password reset and payroll help.": {
+    "category":"it_support","evidence":"password reset","reference":null,"needs_review":false
+  },
+  "Software access is unavailable.": "{incomplete JSON",
+  "Please book a meeting room.": {
+    "category":"general_operations","evidence":"meeting room","reference":null,"needs_review":false
+  }
+}

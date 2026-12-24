@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AI classification suggestion",
+  "type": "object",
+  "required": ["category", "evidence", "reference", "needs_review"],
+  "properties": {
+    "category": {"enum": ["finance", "hr", "it_support", "general_operations", "unknown"]},
+    "evidence": {"type": "string", "minLength": 1, "maxLength": 120},
+    "reference": {"type": ["string", "null"], "pattern": "^REF-[0-9]{3,12}$"},
+    "needs_review": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}
