@@ -1,0 +1,114 @@
+{
+  "mode": "offline_simulation",
+  "receipts": [
+    {
+      "status": 202,
+      "outcome": "accepted",
+      "event_id": "EVT-001"
+    },
+    {
+      "status": 202,
+      "outcome": "accepted",
+      "event_id": "EVT-002"
+    },
+    {
+      "status": 202,
+      "outcome": "accepted",
+      "event_id": "EVT-003"
+    },
+    {
+      "status": 200,
+      "outcome": "duplicate_event",
+      "event_id": "EVT-001"
+    },
+    {
+      "status": 401,
+      "outcome": "invalid_signature"
+    }
+  ],
+  "events": {
+    "EVT-001": {
+      "state": "completed",
+      "route": "paid",
+      "checkpoints": [
+        "order:ORD-2001:fulfillment",
+        "order:ORD-2001:status",
+        "order:ORD-2001:notification"
+      ],
+      "error": null,
+      "worker_runs": 1
+    },
+    "EVT-002": {
+      "state": "completed",
+      "route": "pending",
+      "checkpoints": [
+        "order:ORD-2002:status",
+        "order:ORD-2002:follow_up"
+      ],
+      "error": null,
+      "worker_runs": 1
+    },
+    "EVT-003": {
+      "state": "completed",
+      "route": "manual_review",
+      "checkpoints": [
+        "event:EVT-003:review"
+      ],
+      "error": null,
+      "worker_runs": 1
+    }
+  },
+  "simulated_retry_delays_seconds": [],
+  "downstream_effects": {
+    "order:ORD-2001:fulfillment": {
+      "action": "fulfillment",
+      "payload": {
+        "order_id": "ORD-2001",
+        "currency": "USD",
+        "total_minor": 12900,
+        "items": [
+          {
+            "sku": "DEMO-001",
+            "quantity": 2,
+            "unit_price_minor": 6450
+          }
+        ]
+      }
+    },
+    "order:ORD-2001:status": {
+      "action": "record_status",
+      "payload": {
+        "order_id": "ORD-2001",
+        "status": "fulfillment_submitted"
+      }
+    },
+    "order:ORD-2001:notification": {
+      "action": "notification",
+      "payload": {
+        "order_id": "ORD-2001",
+        "message_type": "fulfillment_submitted"
+      }
+    },
+    "order:ORD-2002:status": {
+      "action": "record_status",
+      "payload": {
+        "order_id": "ORD-2002",
+        "status": "pending_payment"
+      }
+    },
+    "order:ORD-2002:follow_up": {
+      "action": "payment_follow_up",
+      "payload": {
+        "order_id": "ORD-2002",
+        "reason": "pending_payment"
+      }
+    },
+    "event:EVT-003:review": {
+      "action": "manual_review",
+      "payload": {
+        "event_id": "EVT-003",
+        "reason": "inconsistent_total"
+      }
+    }
+  }
+}
