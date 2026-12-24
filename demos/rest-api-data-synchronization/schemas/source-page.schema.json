@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Source page envelope",
+  "type": "object",
+  "required": ["items", "next_cursor"],
+  "properties": {
+    "items": {"type": "array", "items": {}},
+    "next_cursor": {"type": ["string", "null"], "minLength": 1}
+  },
+  "additionalProperties": true
+}

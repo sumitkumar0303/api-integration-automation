@@ -1,0 +1,17 @@
+{
+  "first": {
+    "items": [
+      {"customer_id": "CUST-1001", "name": " Northwind Demo ", "email": "ops@NORTHWIND.EXAMPLE", "status": "ACTIVE"},
+      {"customer_id": "CUST-1002", "name": "Fabrikam Demo", "email": "admin@fabrikam.example", "status": "active"},
+      {"customer_id": "CUST-1003", "name": "Contoso Demo", "email": "contact@contoso.example", "status": "inactive"}
+    ],
+    "next_cursor": "page-2"
+  },
+  "page-2": {
+    "items": [
+      {"customer_id": "CUST-1002", "name": "Fabrikam Demo", "email": "admin@fabrikam.example", "status": "active"},
+      {"customer_id": "CUST-1004", "name": "Invalid Demo", "email": "not-an-email", "status": "active"}
+    ],
+    "next_cursor": null
+  }
+}

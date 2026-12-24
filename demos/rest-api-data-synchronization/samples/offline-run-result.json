@@ -1,0 +1,68 @@
+{
+  "mode": "offline_simulation",
+  "status": "completed_with_exceptions",
+  "counts": {
+    "pages_fetched": 2,
+    "records_read": 5,
+    "created": 1,
+    "updated": 1,
+    "unchanged": 1,
+    "duplicates": 1,
+    "invalid": 1,
+    "failed": 0,
+    "retries": 0
+  },
+  "run_failure_reason": null,
+  "simulated_retry_delays_seconds": [],
+  "events": [
+    {
+      "record_number": 1,
+      "outcome": "updated",
+      "external_id": "CUST-1001"
+    },
+    {
+      "record_number": 2,
+      "outcome": "created",
+      "external_id": "CUST-1002"
+    },
+    {
+      "record_number": 3,
+      "outcome": "unchanged",
+      "external_id": "CUST-1003"
+    },
+    {
+      "record_number": 4,
+      "outcome": "duplicates",
+      "external_id": "CUST-1002",
+      "reason": "repeated_external_id"
+    },
+    {
+      "record_number": 5,
+      "outcome": "invalid",
+      "reason": "invalid_email"
+    }
+  ],
+  "target_after": [
+    {
+      "id": "TGT-001",
+      "external_id": "CUST-1001",
+      "display_name": "Northwind Demo",
+      "email_address": "ops@northwind.example",
+      "is_active": true
+    },
+    {
+      "id": "TGT-003",
+      "external_id": "CUST-1003",
+      "display_name": "Contoso Demo",
+      "email_address": "contact@contoso.example",
+      "is_active": false
+    },
+    {
+      "id": "TGT-002",
+      "external_id": "CUST-1002",
+      "display_name": "Fabrikam Demo",
+      "email_address": "admin@fabrikam.example",
+      "is_active": true
+    }
+  ]
+}

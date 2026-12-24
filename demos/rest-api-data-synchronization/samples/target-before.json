@@ -1,0 +1,4 @@
+[
+  {"id": "TGT-001", "external_id": "CUST-1001", "display_name": "Northwind Old", "email_address": "old@northwind.example", "is_active": true},
+  {"id": "TGT-003", "external_id": "CUST-1003", "display_name": "Contoso Demo", "email_address": "contact@contoso.example", "is_active": false}
+]
